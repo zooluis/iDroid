@@ -8,7 +8,7 @@
 # on (scripts/run.sh); with IDROID_TARGET=local they run on this machine (arm64 Linux), no
 # device and no adb.
 #   scripts/test-guest.sh [test...]
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 TESTS="${*:-foundation installtxn spawn fork xpcreply xpcburst manyports portsets surfacetiles bigdir volattr pwritev setattrlist clone mementry mainpanel panelpower workloops workloop_sync bootfixes killed mincore persona settid isa portchurn devid workgroup remapshare vmcopy sendonce machnotify rwlock condtarget semshare surfaceport network hidmotion timebase torch quickactions}"
 # Android SELinux can deny the shell user pathname Unix sockets. The app and
 # local targets run this by default. A shell with permission can request it explicitly.

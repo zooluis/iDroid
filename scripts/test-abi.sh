@@ -11,7 +11,7 @@
 #   scripts/test-abi.sh xnu [test...]      on this Mac's XNU, against the kept records: what
 #                                          says they still hold (another macOS may differ)
 #   scripts/test-abi.sh record [test...]   on this Mac's XNU, writing the kept records
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 mode=ikernel
 case "$1" in xnu|record) mode=$1; shift ;; esac
 TESTS="$*"
