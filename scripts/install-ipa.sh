@@ -224,6 +224,12 @@ if [ "$preflight_rc" -ne 0 ]; then
   exit "$preflight_rc"
 fi
 
+command -v adb >/dev/null 2>&1 || {
+  echo "error: adb is not on PATH: install Android platform-tools" >&2
+  echo "       (or, with the .ipa already on the phone, share it to iDroid instead)" >&2
+  exit 1
+}
+
 if [ -z "$SERIAL" ]; then
   # Prefer USB-connected device, falling back to first ready device.
   SERIAL="$(adb devices -l | awk 'NR>1 && $2=="device" && /usb:/ {print $1; exit}')"
